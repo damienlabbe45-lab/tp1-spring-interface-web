@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <title>Mes articles</title>
+</head>
+
+<body>
+Tout va bien jusqu'ici      :)
+<table>
+
+    <thead>
+
+    <tr>
+        <th> Id</th>
+        <th> Nom</th>
+        <th> Marque </th>
+        <th> Prix</th>
+        <th> Catégorie_id</th>
+        <th> Catégorie_nom</th>
+        <th> Description </th>
+    </tr>
+
+    </thead>
+    <tbody>
+    <tr th:each="article : ${listArticles}">
+        <td th:text="${article.id}"></td>
+        <td th:text="${article.name}"></td>
+        <td th:text="${article.brand}"></td>
+        <td th:text="${article.price}"></td>
+        <td th:text="${article.category.id}"></td>
+        <td th:text="${article.category.name}"></td>
+        <td th:text="${article.description}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
