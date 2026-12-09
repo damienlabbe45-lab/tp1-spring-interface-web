@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="utf-8">
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
-    <title>Mes articles</title>
-</head>
-
+<head th:replace="~{common :: head('Mes articles')}"></head>
 <body>
 Tout va bien jusqu'ici      :)
 
@@ -15,23 +9,19 @@ Tout va bien jusqu'ici      :)
 </p>
 
 <div class="container mt-4">
-    <div class = "card border border-primary">
-        Liste des articles
-    </div>
-    <div class = "card-body">
+    <div th:replace="~{common :: articlesHeader}"></div>
+    <div class="card-body">
         <table class="table table-striped table-hover">
             <thead>
-
             <tr>
-                <th> Id</th>
-                <th> Nom</th>
-                <th> Marque </th>
-                <th> Prix</th>
-                <th> Catégorie_id</th>
-                <th> Catégorie_nom</th>
-                <th> Description </th>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Marque</th>
+                <th>Prix</th>
+                <th>Catégorie_id</th>
+                <th>Catégorie_nom</th>
+                <th>Description</th>
             </tr>
-
             </thead>
             <tbody>
             <tr th:each="article : ${listArticles}">
@@ -47,7 +37,5 @@ Tout va bien jusqu'ici      :)
         </table>
     </div>
 </div>
-
-
 </body>
 </html>
