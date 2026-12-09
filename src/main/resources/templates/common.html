@@ -13,6 +13,8 @@
     <div class="card-header">
         Liste des articles
     </div>
+    <a th:href="@{/articles/add}" class="btn btn-success mb-3">Ajouter un article</a>
+    <div th:if="${addMessage}" class="alert alert-success" th:text="${addMessage}"></div>
 </div>
 
 </body>
