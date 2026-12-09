@@ -23,7 +23,8 @@
                 <input id="keyword"
                        type="text"
                        name="keyword"
-                       class="form-control">
+                       class="form-control"
+                th:value="${keyword}">
                 <button type="submit" class="btn btn-primary">
                     Rechercher
                 </button>
@@ -59,7 +60,7 @@
                 <li class="page-item" th:classappend="${listArticles.first} ? 'disabled'">
                     <a class="page-link"
                        th:if="${!listArticles.first}"
-                       th:href="@{/articles_pag(page=${listArticles.number - 1})}">Précédent</a>
+                       th:href="@{/articles_pag(page=${listArticles.number - 1}, keyword=${keyword})}">Précédent</a>
                     <span class="page-link" th:if="${listArticles.first}">Précédent</span>
                 </li>
 
@@ -67,14 +68,14 @@
                     th:each="i : ${#numbers.sequence(0, listArticles.totalPages - 1)}"
                     th:classappend="${i == listArticles.number} ? 'active' : ''">
                     <a class="page-link"
-                       th:href="@{/articles_pag(page=${i})}"
+                       th:href="@{/articles_pag(page=${i}, keyword=${keyword})}"
                        th:text="${i + 1}"></a>
                 </li>
 
                 <li class="page-item" th:classappend="${listArticles.last} ? 'disabled'">
                     <a class="page-link"
                        th:if="${!listArticles.last}"
-                       th:href="@{/articles_pag(page=${listArticles.number + 1})}">Suivant</a>
+                       th:href="@{/articles_pag(page=${listArticles.number + 1}, keyword=${keyword})}">Suivant</a>
                     <span class="page-link" th:if="${listArticles.last}">Suivant</span>
                 </li>
             </ul>
