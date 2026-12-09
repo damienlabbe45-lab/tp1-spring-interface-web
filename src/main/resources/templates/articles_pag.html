@@ -51,6 +51,7 @@
                 <td th:text="${article.category.id}"></td>
                 <td th:text="${article.category.name}"></td>
                 <td th:text="${article.description}"></td>
+
             </tr>
             </tbody>
         </table>
@@ -80,6 +81,20 @@
                 </li>
             </ul>
         </nav>
+        <form th:action="@{/update_size}" method="get" class="mb-3">
+            <input type="hidden" name="keyword" th:value="${keyword}">
+            <div class="input-group" style="max-width: 240px;">
+                <label class="input-group-text" for="size">Taille (2..11)</label>
+                <input id="size"
+                       type="number"
+                       name="size"
+                       class="form-control"
+                       min="2"
+                       max="11"
+                       th:value="${size}">
+                <button type="submit" class="btn btn-secondary">OK</button>
+            </div>
+        </form>
     </div>
 </div>
 
