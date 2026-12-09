@@ -4,6 +4,7 @@ import com.example.spring_tuto_interface_web.DisplayHelper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 import java.util.function.Function;
 
@@ -94,5 +95,17 @@ public class PaginatorApp {
                 default -> System.out.println("Choix inconnu.");
             }
         }
+    }
+    public <T> Page<T> navigate(Function<Pageable, Page<T>> fetcher, int page) {
+        setCurrent_page(page);
+        Page<T> result = fetcher.apply(PageRequest.of(current_page, size, Sort.by("id")));
+        setTotal_page(result.getTotalPages());
+
+        if (result.getTotalPages() > 0 && current_page >= result.getTotalPages()) {
+            current_page = result.getTotalPages() - 1;
+            result = fetcher.apply(PageRequest.of(current_page, size, Sort.by("id")));
+        }
+
+        return result;
     }
 }
