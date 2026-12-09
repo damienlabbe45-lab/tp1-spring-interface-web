@@ -1,7 +1,9 @@
 package spring_shop_jpa.web;
 
+import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -74,8 +76,14 @@ public class ArticleController extends PaginatorController{
     }
 
     @PostMapping("/articles/add")
-    public String addArticle(@ModelAttribute("article") Article article,
+    public String addArticle(@Valid @ModelAttribute("article") Article article,
+                             BindingResult bindingResult,
+                             Model model,
                              RedirectAttributes redirectAttributes) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("categories", articleService.getAllCategories());
+            return "add_article";
+        }
         articleService.addArticle(article);
         redirectAttributes.addFlashAttribute("addMessage", "Article ajouté : " + article.getName());
         return "redirect:/articles_pag";
