@@ -53,6 +53,8 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
     @Query("SELECT a FROM Article a WHERE a.brand LIKE %:value% OR a.description LIKE %:value%")
     Page<Article> findByBrandContainsOrDescriptionContains(@Param("value") String value, Pageable pageable);
 
+    @Transactional
+    @Modifying
     void deleteById(long id);
 
     @Modifying
