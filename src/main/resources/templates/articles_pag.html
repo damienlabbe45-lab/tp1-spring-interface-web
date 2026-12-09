@@ -88,6 +88,9 @@
                 </li>
             </ul>
         </nav>
+        <div th:if="${deleteMessage}" class="alert alert-success" role="alert">
+            <span th:text="${deleteMessage}"></span>
+        </div>
         <form th:action="@{/update_size}" method="get" class="mb-3">
             <input type="hidden" name="keyword" th:value="${keyword}">
             <div class="input-group" style="max-width: 240px;">
