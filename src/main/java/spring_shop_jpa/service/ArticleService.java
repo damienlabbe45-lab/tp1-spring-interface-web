@@ -3,7 +3,9 @@ package spring_shop_jpa.service;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import spring_shop_jpa.dao.ArticleRepository;
+import spring_shop_jpa.dao.CategoryRepository;
 import spring_shop_jpa.entities.Article;
+import spring_shop_jpa.entities.Category;
 import utils.PaginatorApp;
 
 import java.util.List;
@@ -12,9 +14,11 @@ import java.util.List;
 public class ArticleService {
 
     private final ArticleRepository articleRepository;
+    private final CategoryRepository categoryRepository;
 
-    public ArticleService(ArticleRepository articleRepository) {
+    public ArticleService(ArticleRepository articleRepository, CategoryRepository categoryRepository) {
         this.articleRepository = articleRepository;
+        this.categoryRepository = categoryRepository;
     }
 
     public List<Article> getAllArticles() {
@@ -39,5 +43,19 @@ public class ArticleService {
             return details;
         }
         return null;
+    }
+
+    public List<Category> getAllCategories() {
+        return categoryRepository.readAllByOrderByNameAsc();
+    }
+
+    public void addArticle(Article article) {
+        articleRepository.insertArticle(
+                article.getBrand(),
+                article.getDescription(),
+                article.getName(),
+                article.getCategory().getId(),
+                article.getPrice()
+        );
     }
 }
