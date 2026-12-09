@@ -1,8 +1,10 @@
 package spring_shop_jpa.service;
 
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import spring_shop_jpa.dao.ArticleRepository;
 import spring_shop_jpa.entities.Article;
+import utils.PaginatorApp;
 
 import java.util.List;
 
@@ -14,7 +16,12 @@ public class ArticleService {
     public ArticleService(ArticleRepository articleRepository) {
         this.articleRepository = articleRepository;
     }
+
     public List<Article> getAllArticles() {
         return articleRepository.findAll();
+    }
+    public Page<Article> getArticlesByPage(int page, int size) {
+        PaginatorApp paginator = new PaginatorApp(page, size, true);
+        return paginator.navigate(pageable -> articleRepository.findAll(pageable), page);
     }
 }
