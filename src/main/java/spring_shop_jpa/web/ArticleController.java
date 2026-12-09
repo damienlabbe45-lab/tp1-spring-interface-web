@@ -54,6 +54,14 @@ public class ArticleController extends PaginatorController{
         articleService.deleteArticle(id);
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
+        String deletedArticle = articleService.deleteArticle(id);
+
+        if (deletedArticle != null) {
+            redirectAttributes.addFlashAttribute("deleteMessage", "Article supprimé : " + deletedArticle);
+        } else {
+            redirectAttributes.addFlashAttribute("deleteMessage",
+                    "L'article #" + id + " était déjà supprimé ou introuvable.");
+        }
         return "redirect:/articles_pag";
     }
 }
