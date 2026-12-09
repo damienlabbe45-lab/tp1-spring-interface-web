@@ -30,4 +30,8 @@ public class ArticleService {
         PaginatorApp paginator = new PaginatorApp(page, 0,  size);
         return paginator.navigate(articleRepository::findByBrandContainsOrDescriptionContains, search, page);
     }
+
+    public void deleteArticle(Long id) {
+        articleRepository.deleteById(id);
+    }
 }
