@@ -25,4 +25,9 @@ public class ArticleService {
         PaginatorApp paginator = new PaginatorApp(page, size, true);
         return paginator.navigate(pageable -> articleRepository.findAll(pageable), page);
     }
+
+    public Page<Article> searchArticles(String search, int page, int size) {
+        PaginatorApp paginator = new PaginatorApp(page, size, true);
+        return paginator.navigate(articleRepository::findByBrandContainsOrDescriptionContains, search, page);
+    }
 }
