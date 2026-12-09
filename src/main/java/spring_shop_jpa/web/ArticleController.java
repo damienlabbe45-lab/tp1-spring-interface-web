@@ -3,10 +3,12 @@ package spring_shop_jpa.web;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.util.UriComponentsBuilder;
+import spring_shop_jpa.entities.Article;
 import spring_shop_jpa.service.ArticleService;
 
 @Controller
@@ -61,6 +63,21 @@ public class ArticleController extends PaginatorController{
             redirectAttributes.addFlashAttribute("deleteMessage",
                     "L'article #" + id + " était déjà supprimé ou introuvable.");
         }
+        return "redirect:/articles_pag";
+    }
+
+    @GetMapping("/articles/add")
+    public String showAddForm(Model model) {
+        model.addAttribute("article", new Article());
+        model.addAttribute("categories", articleService.getAllCategories());
+        return "add_article";
+    }
+
+    @PostMapping("/articles/add")
+    public String addArticle(@ModelAttribute("article") Article article,
+                             RedirectAttributes redirectAttributes) {
+        articleService.addArticle(article);
+        redirectAttributes.addFlashAttribute("addMessage", "Article ajouté : " + article.getName());
         return "redirect:/articles_pag";
     }
 }
