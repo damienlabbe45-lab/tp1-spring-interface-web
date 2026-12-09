@@ -51,7 +51,6 @@ public class ArticleController extends PaginatorController{
                                 @RequestParam(name = "page", defaultValue = "0") int page,
                                 @RequestParam(name = "keyword", defaultValue = "") String keyword,
                                 RedirectAttributes redirectAttributes) {
-        articleService.deleteArticle(id);
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
         String deletedArticle = articleService.deleteArticle(id);
