@@ -1,5 +1,9 @@
 package spring_shop_jpa.entities;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 @Entity
 @Table(name = "article",
@@ -12,16 +16,23 @@ public class Article {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "Le nom est obligatoire")
+    @Size(max = 100, message = "Le nom ne doit pas dépasser 100 caractères")
     @Column(nullable = false)
     private String name;
 
+    @NotBlank(message = "La marque est obligatoire")
+    @Size(max = 100, message = "La marque ne doit pas dépasser 100 caractères")
     private String brand;
 
+    @DecimalMin(value = "0.01", message = "Le prix doit être supérieur à 0")
     @Column(nullable = false)
     private double price;
 
+    @Size(max = 255, message = "La description ne doit pas dépasser 255 caractères")
     private String description;
 
+    @NotNull(message = "La catégorie est obligatoire")
     @ManyToOne
     private Category category;
 
