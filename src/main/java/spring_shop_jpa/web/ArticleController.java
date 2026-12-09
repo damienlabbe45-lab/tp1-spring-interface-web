@@ -22,8 +22,11 @@ public class ArticleController {
     }
 
     @GetMapping("/articles_pag")
-    public String articlesPag(Model model, @RequestParam(name = "page", defaultValue = "0") int page) {
-        model.addAttribute("listArticles", articleService.getArticlesByPage(page, 5));
+    public String articlesPag(Model model, @RequestParam(name = "page", defaultValue = "0") int page,
+                              @RequestParam(name = "keyword", required = false , defaultValue = "") String search) {
+        if (search.isBlank()) model.addAttribute("listArticles", articleService.getArticlesByPage(page, 5));
+        else model.addAttribute("listArticles", articleService.searchArticles(search,page, 2));
+        model.addAttribute("keyword", search);
         return "articles_pag";
     }
 }
