@@ -20,6 +20,7 @@ public class ArticleService {
     public List<Article> getAllArticles() {
         return articleRepository.findAll();
     }
+
     public Page<Article> getArticlesByPage(int page, int size) {
         PaginatorApp paginator = new PaginatorApp(page, size, true);
         return paginator.navigate(pageable -> articleRepository.findAll(pageable), page);
