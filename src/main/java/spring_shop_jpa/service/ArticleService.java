@@ -22,7 +22,7 @@ public class ArticleService {
     }
 
     public Page<Article> getArticlesByPage(int page, int size) {
-        PaginatorApp paginator = new PaginatorApp(page, size, true);
+        PaginatorApp paginator = new PaginatorApp(page, 0,  size);
         return paginator.navigate(pageable -> articleRepository.findAll(pageable), page);
     }
 
