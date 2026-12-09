@@ -6,6 +6,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 
@@ -107,5 +108,9 @@ public class PaginatorApp {
         }
 
         return result;
+    }
+
+    public <A, T> Page<T> navigate(BiFunction<A, Pageable, Page<T>> fetcher, A arg, int page) {
+        return navigate(pageable -> fetcher.apply(arg, pageable), page);
     }
 }
