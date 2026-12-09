@@ -1,5 +1,7 @@
 package spring_shop_jpa.dao;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import spring_shop_jpa.entities.Article;
 import spring_shop_jpa.entities.Category;
 import jakarta.transaction.Transactional;
@@ -47,6 +49,9 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     @Query("SELECT a FROM Article a WHERE a.brand like %:value% OR a.description like %:value%")
     List<Article> findByBrandContainsOrDescriptionContains(@Param("value") String value);
+
+    @Query("SELECT a FROM Article a WHERE a.brand LIKE %:value% OR a.description LIKE %:value%")
+    Page<Article> findByBrandContainsOrDescriptionContains(@Param("value") String value, Pageable pageable);
 
     void deleteById(long id);
 
