@@ -18,6 +18,17 @@
         Liste des articles
     </div>
     <div class="card-body">
+        <form th:action="@{/articles_pag}" method="get">
+            <div class="input-group mb-3">
+                <input id="keyword"
+                       type="text"
+                       name="keyword"
+                       class="form-control">
+                <button type="submit" class="btn btn-primary">
+                    Rechercher
+                </button>
+            </div>
+        </form>
         <table class="table table-striped table-hover">
             <thead>
             <tr>
