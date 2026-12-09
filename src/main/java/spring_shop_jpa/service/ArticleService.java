@@ -31,7 +31,14 @@ public class ArticleService {
         return paginator.navigate(articleRepository::findByBrandContainsOrDescriptionContains, search, page);
     }
 
-    public void deleteArticle(Long id) {
-        articleRepository.deleteById(id);
+    public String deleteArticle(Long id) {
+        String art = articleRepository.findById(id)
+                .map(article -> {
+                    String details = article.toString();
+                    articleRepository.delete(article);
+                    return details;
+                })
+                .orElse(null);
+        return art;
     }
 }
