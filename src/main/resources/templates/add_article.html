@@ -2,71 +2,11 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{common :: head('Ajouter un article')}"></head>
 <body>
-
 <div class="container mt-4">
-    <div class="mb-3">
-        <a th:href="@{/articles_pag}">Retour à la liste paginée</a>
-        <br>
-        <a th:href="@{/articles}">Retour à la liste non paginée</a>
-    </div>
-
-    <div class="card border border-primary">
-        <div class="card-header">
-            Ajouter un article
-        </div>
-        <div class="card-body">
-            <form th:action="@{/articles/add}" th:object="${article}" method="post">
-                <div class="mb-3">
-                    <label for="name" class="form-label">Nom</label>
-                    <input id="name" type="text" th:field="*{name}"
-                           class="form-control"
-                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="brand" class="form-label">Marque</label>
-                    <input id="brand" type="text" th:field="*{brand}"
-                           class="form-control"
-                           th:classappend="${#fields.hasErrors('brand')} ? 'is-invalid'">
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="price" class="form-label">Prix</label>
-                    <input id="price" type="number" step="0.01" th:field="*{price}"
-                           class="form-control"
-                           th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'">
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="category" class="form-label">Catégorie</label>
-                    <select id="category" th:field="*{category}"
-                            class="form-select"
-                            th:classappend="${#fields.hasErrors('category')} ? 'is-invalid'">
-                        <option th:each="cat : ${categories}"
-                                th:value="${cat.id}"
-                                th:text="${cat.name}">
-                        </option>
-                    </select>
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
-                </div>
-
-                <div class="mb-3">
-                    <label for="description" class="form-label">Description</label>
-                    <textarea id="description" th:field="*{description}"
-                              class="form-control"
-                              th:classappend="${#fields.hasErrors('description')} ? 'is-invalid'"
-                              rows="3"></textarea>
-                    <div class="invalid-feedback" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
-                </div>
-
-                <button type="submit" class="btn btn-primary">Enregistrer</button>
-            </form>
-        </div>
-    </div>
+<form th:action="@{/articles/add}" th:object="${article}" method="post">
+    <div th:replace="~{common_crud_article :: articleFormFields}"></div>
+    <button type="submit" class="btn btn-primary">Enregistrer</button>
+</form>
 </div>
-
 </body>
 </html>
