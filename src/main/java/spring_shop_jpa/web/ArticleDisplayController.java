@@ -21,25 +21,36 @@ public class ArticleDisplayController extends BaseArticleController{
     }
 
     @GetMapping("/articles_pag")
-    public String articlesPag(Model model, @RequestParam(name = "page", defaultValue = "0") int page,
-                              @RequestParam(name = "keyword", required = false , defaultValue = "") String search) {
-        if (search.isBlank()) model.addAttribute("listArticles", articleService.getArticlesByPage(page, size));
-        else model.addAttribute("listArticles", articleService.searchArticles(search,page, size));
+    public String articlesPag(Model model,
+                              @RequestParam(name = "page", defaultValue = "0") int page,
+                              @RequestParam(name = "keyword", required = false, defaultValue = "") String search,
+                              @RequestParam(name = "categoryId", required = false) Long categoryId) {
+        if (categoryId != null) {
+            model.addAttribute("listArticles", articleService.getArticlesByCategory(categoryId, page, size));
+        } else if (!search.isBlank()) {
+            model.addAttribute("listArticles", articleService.searchArticles(search, page, size));
+        } else {
+            model.addAttribute("listArticles", articleService.getArticlesByPage(page, size));
+        }
+
+        model.addAttribute("categories", articleService.getAllCategories());
+        model.addAttribute("selectedCategoryId", categoryId);
         model.addAttribute("keyword", search);
         model.addAttribute("size", size);
         return "articles_pag";
     }
 
     @GetMapping("/update_size")
-    protected String updateSize(Model model , @RequestParam(name = "size", defaultValue = "5") int size,
-                                @RequestParam(name = "keyword" , required =false, defaultValue = "") String search){
+    public String updateSize(Model model , @RequestParam(name = "size", defaultValue = "5") int size,
+                                @RequestParam(name = "keyword" , required =false, defaultValue = "") String search,
+                             @RequestParam(name = "categoryId", required = false) Long categoryId){
         setSize(size);
-        String url = UriComponentsBuilder.fromPath("/articles_pag")
-                .queryParam("keyword", search)
-                .build()
-                .toUriString();
-        return "redirect:" + url;
+        UriComponentsBuilder url = UriComponentsBuilder.fromPath("/articles_pag")
+                .queryParam("keyword", search);
+        if (categoryId != null) {
+            url.queryParam("categoryId", categoryId);
+        }
+        return "redirect:" + url.build().toUriString();
 
     }
-
 }
