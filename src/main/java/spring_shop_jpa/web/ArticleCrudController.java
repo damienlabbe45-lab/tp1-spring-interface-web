@@ -4,10 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import spring_shop_jpa.entities.Article;
 import spring_shop_jpa.service.ArticleService;
@@ -60,6 +57,31 @@ public class ArticleCrudController extends BaseArticleController{
         }
         articleService.addArticle(article);
         redirectAttributes.addFlashAttribute("addMessage", "Article ajouté : " + article.getName());
+        return "redirect:/articles_pag";
+    }
+
+    @GetMapping("/articles/edit/{id}")
+    public String showEditForm(@PathVariable("id") Long id, Model model) {
+        Article article = articleService.getArticleById(id);
+        if (article == null) {
+            return "redirect:/articles_pag";
+        }
+        model.addAttribute("article", article);
+        model.addAttribute("categories", articleService.getAllCategories());
+        return "update_article";
+    }
+
+    @PostMapping("/articles/update")
+    public String updateArticle(@Valid @ModelAttribute("article") Article article,
+                                BindingResult bindingResult,
+                                Model model,
+                                RedirectAttributes redirectAttributes) {
+        if (bindingResult.hasErrors()) {
+            model.addAttribute("categories", articleService.getAllCategories());
+            return "update_article";
+        }
+        articleService.updateArticle(article);
+        redirectAttributes.addFlashAttribute("addMessage", "Article modifié : " + article.getName());
         return "redirect:/articles_pag";
     }
 }
