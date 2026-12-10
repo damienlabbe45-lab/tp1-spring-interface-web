@@ -38,6 +38,8 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     List<Article> findByBrandAndPriceGreaterThan(String brand, Double price);
 
+    Page<Article> findByCategory(Category category, Pageable pageable);
+
     Article findById(long id);
 
     Article findFirstByBrand(String brand);
