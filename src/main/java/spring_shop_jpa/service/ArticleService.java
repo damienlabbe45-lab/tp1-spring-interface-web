@@ -80,5 +80,19 @@ public class ArticleService {
         );
     }
 
+    public Article getArticleById(long id) {
+        return articleRepository.findById(id);
+    }
+
+    public void updateArticle(Article article) {
+        articleRepository.updateArticle(
+                article.getDescription(),
+                article.getBrand(),
+                article.getName(),
+                article.getPrice(),
+                article.getId()
+        );
+    }
+
 
 }
