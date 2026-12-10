@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Mettre à jour un article')}"></head>
+<body>
+
+<div class="container mt-4">
+    <div class="card border border-primary">
+        <div class="card-header">
+            Mettre à jour un article
+        </div>
+        <div class="card-body">
+            <form th:action="@{/articles/update}" th:object="${article}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div th:replace="~{common_crud_article :: articleFormFields}"></div>
+                <button type="submit" class="btn btn-primary">Mettre à jour</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
