@@ -13,7 +13,7 @@ import spring_shop_jpa.entities.Article;
 import spring_shop_jpa.service.ArticleService;
 
 @Controller
-public class ArticleCrudController extends ArticleDisplayController{
+public class ArticleCrudController extends BaseArticleController{
 
     public ArticleCrudController(ArticleService articleService) {
         super(articleService);
