@@ -8,12 +8,10 @@ import org.springframework.web.util.UriComponentsBuilder;
 import spring_shop_jpa.service.ArticleService;
 
 @Controller
-public class ArticleDisplayController extends PaginatorController{
-
-    protected final ArticleService articleService;
+public class ArticleDisplayController extends BaseArticleController{
 
     public ArticleDisplayController(ArticleService articleService) {
-        this.articleService = articleService;
+        super(articleService);
     }
 
     @GetMapping("/index")
