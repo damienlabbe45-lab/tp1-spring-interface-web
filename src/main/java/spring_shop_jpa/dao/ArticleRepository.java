@@ -44,6 +44,12 @@ public interface ArticleRepository extends JpaRepository<Article, Long> {
 
     Article findFirstByBrand(String brand);
 
+    @Query("SELECT a FROM Article a WHERE a.category = :category " +
+            "AND (a.brand LIKE %:value% OR a.description LIKE %:value%)")
+    Page<Article> findByCategoryAndBrandOrDescription(@Param("category") Category category,
+                                                      @Param("value") String value,
+                                                      Pageable pageable);
+
     List<Article> findAll();
 
     @Query("SELECT a FROM Article a")
