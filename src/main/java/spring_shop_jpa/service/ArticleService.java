@@ -35,6 +35,15 @@ public class ArticleService {
         return paginator.navigate(articleRepository::findByBrandContainsOrDescriptionContains, search, page);
     }
 
+    public Page<Article> getArticlesByCategory(long categoryId, int page, int size) {
+        Category category = categoryRepository.findById(categoryId);
+        if (category == null) {
+            return Page.empty();
+        }
+        PaginatorApp paginator = new PaginatorApp(page, 0, size);
+        return paginator.navigate(pageable -> articleRepository.findByCategory(category, pageable), page);
+    }
+
     public String deleteArticle(long id) {
         Article article = articleRepository.findById(id);
         if (article != null) {
@@ -58,4 +67,6 @@ public class ArticleService {
                 article.getPrice()
         );
     }
+
+
 }
