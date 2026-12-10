@@ -9,6 +9,7 @@
     <div class="mt-3">
         <!-- Recherche -->
         <form th:action="@{/articles_pag}" method="get">
+            <input type="hidden" name="categoryId" th:value="${selectedCategoryId}">
             <div class="input-group mb-3">
                 <input id="keyword"
                        type="text"
