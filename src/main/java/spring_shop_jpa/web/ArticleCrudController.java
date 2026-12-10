@@ -23,9 +23,14 @@ public class ArticleCrudController extends BaseArticleController{
     public String deleteArticle(@RequestParam("id") Long id,
                                 @RequestParam(name = "page", defaultValue = "0") int page,
                                 @RequestParam(name = "keyword", defaultValue = "") String keyword,
+                                @RequestParam(name = "categoryId", required = false) Long categoryId,
                                 RedirectAttributes redirectAttributes) {
+        // Dans deleteArticle :
         redirectAttributes.addAttribute("page", page);
         redirectAttributes.addAttribute("keyword", keyword);
+        if (categoryId != null) {
+            redirectAttributes.addAttribute("categoryId", categoryId);
+        }
         String deletedArticle = articleService.deleteArticle(id);
 
         if (deletedArticle != null) {
