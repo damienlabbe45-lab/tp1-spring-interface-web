@@ -25,12 +25,21 @@ public class ArticleDisplayController extends BaseArticleController{
                               @RequestParam(name = "page", defaultValue = "0") int page,
                               @RequestParam(name = "keyword", required = false, defaultValue = "") String search,
                               @RequestParam(name = "categoryId", required = false) Long categoryId) {
-        if (categoryId != null) {
-            model.addAttribute("listArticles", articleService.getArticlesByCategory(categoryId, page, size));
-        } else if (!search.isBlank()) {
-            model.addAttribute("listArticles", articleService.searchArticles(search, page, size));
+        boolean hasCategory = categoryId != null;
+        boolean hasKeyword = !search.isBlank();
+
+        if (hasCategory && hasKeyword) {
+            model.addAttribute("listArticles",
+                    articleService.getArticlesByCategoryAndKeyword(categoryId, search, page, size));
+        } else if (hasCategory) {
+            model.addAttribute("listArticles",
+                    articleService.getArticlesByCategory(categoryId, page, size));
+        } else if (hasKeyword) {
+            model.addAttribute("listArticles",
+                    articleService.searchArticles(search, page, size));
         } else {
-            model.addAttribute("listArticles", articleService.getArticlesByPage(page, size));
+            model.addAttribute("listArticles",
+                    articleService.getArticlesByPage(page, size));
         }
 
         model.addAttribute("categories", articleService.getAllCategories());
