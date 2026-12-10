@@ -9,6 +9,20 @@
 
 <div class="container mt-4">
     <div th:replace="~{commonpaginator :: searchBar}"></div>
+    <div>
+        <form th:action="@{/articles_pag}" method="get">
+            <select name="categoryId" onchange="this.form.submit()">
+                <option value="" th:selected="${selectedCategoryId == null}">-- Toutes les catégories --</option>
+                <option th:each="cat : ${categories}"
+                        th:value="${cat.id}"
+                        th:text="${cat.name}"
+                        th:selected="${cat.id == selectedCategoryId}">
+                </option>
+            </select>
+            <input type="hidden" name="keyword" th:value="${keyword}" />
+
+        </form>
+    </div>
 
     <div class="card-body">
         <div th:if="${deleteMessage}" class="alert alert-success" role="alert">
@@ -42,6 +56,7 @@
                         <input type="hidden" name="id" th:value="${article.id}">
                         <input type="hidden" name="page" th:value="${listArticles.number}">
                         <input type="hidden" name="keyword" th:value="${keyword}">
+                        <input type="hidden" name="categoryId" th:value="${selectedCategoryId}">
                         <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
                     </form>
                 </td>
@@ -54,7 +69,8 @@
                 <li class="page-item" th:classappend="${listArticles.first} ? 'disabled'">
                     <a class="page-link"
                        th:if="${!listArticles.first}"
-                       th:href="@{/articles_pag(page=${listArticles.number - 1}, keyword=${keyword})}">Précédent</a>
+                       th:href="@{/articles_pag(page=${listArticles.number - 1}, keyword=${keyword},
+                       categoryId=${selectedCategoryId})}">Précédent</a>
                     <span class="page-link" th:if="${listArticles.first}">Précédent</span>
                 </li>
 
@@ -62,20 +78,21 @@
                     th:each="i : ${#numbers.sequence(0, listArticles.totalPages - 1)}"
                     th:classappend="${i == listArticles.number} ? 'active' : ''">
                     <a class="page-link"
-                       th:href="@{/articles_pag(page=${i}, keyword=${keyword})}"
+                       th:href="@{/articles_pag(page=${i}, keyword=${keyword}, categoryId=${selectedCategoryId})}"
                        th:text="${i + 1}"></a>
                 </li>
 
                 <li class="page-item" th:classappend="${listArticles.last} ? 'disabled'">
                     <a class="page-link"
                        th:if="${!listArticles.last}"
-                       th:href="@{/articles_pag(page=${listArticles.number + 1}, keyword=${keyword})}">Suivant</a>
-                    <span class="page-link" th:if="${listArticles.last}">Suivant</span>
+                       th:href="@{/articles_pag(page=${listArticles.number + 1}, keyword=${keyword},
+                       categoryId=${selectedCategoryId})}">Suivant</a>
                 </li>
             </ul>
         </nav>
 
         <div th:replace="~{commonpaginator :: pageSizeForm}"></div>
+
     </div>
 </div>
 
