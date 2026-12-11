@@ -9,6 +9,21 @@
 
 <body>
 
+<nav th:fragment="navbar(currentPage)" class="navbar navbar-expand-lg navbar-light bg-light border-bottom mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/articles_pag}">Voleur Shop</a>
+        <div class="navbar-nav d-flex flex-row gap-3">
+            <a class="nav-link" th:if="${currentPage != 'articles_pag'}" th:href="@{/articles_pag}">Articles (paginé)</a>
+            <a class="nav-link" th:if="${currentPage != 'articles'}" th:href="@{/index}">Articles (liste)</a>
+            <a class="nav-link" th:if="${currentPage != 'add_article'}" th:href="@{/articles/add}">Ajouter un article</a>
+            <a class="nav-link" th:if="${currentPage != 'categories'}" th:href="@{/categories}">Catégories</a>
+            <a class="nav-link" th:if="${currentPage != 'cart'}" th:href="@{/cart/1}">Panier</a>
+            <a class="nav-link" th:if="${currentPage != 'orders'}" th:href="@{/orders/user/1}">Commandes</a>
+            <a class="nav-link" th:if="${currentPage != 'users'}" th:href="@{/users}">Utilisateurs</a>
+        </div>
+    </div>
+</nav>
+
 <div th:fragment="articlesHeader" class="card border border-primary">
     <div class="card-header">
         Liste des articles

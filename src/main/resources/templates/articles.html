@@ -2,11 +2,10 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{common :: head('Mes articles')}"></head>
 <body>
-Tout va bien jusqu'ici      :)
 
-<p>
-    <a th:href="@{/articles_pag}">Articles version paginateur</a>
-</p>
+<div th:replace="~{common :: navbar('articles')}"></div>
+
+Tout va bien jusqu'ici      :)
 
 <div class="container mt-4">
     <div th:replace="~{common :: articlesHeader}"></div>

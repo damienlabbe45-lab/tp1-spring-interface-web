@@ -1,5 +1,6 @@
 package spring_shop_jpa.web;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,6 +23,7 @@ public class ArticleDisplayController extends BaseArticleController{
 
     @GetMapping("/articles_pag")
     public String articlesPag(Model model,
+                              HttpSession session,
                               @RequestParam(name = "page", defaultValue = "0") int page,
                               @RequestParam(name = "keyword", required = false, defaultValue = "") String search,
                               @RequestParam(name = "categoryId", required = false) Long categoryId) {
@@ -40,6 +42,11 @@ public class ArticleDisplayController extends BaseArticleController{
         } else {
             model.addAttribute("listArticles",
                     articleService.getArticlesByPage(page, size));
+        }
+
+        Object currentUserId = session.getAttribute("currentUserId");
+        if (currentUserId != null) {
+            model.addAttribute("currentUserId", currentUserId);
         }
 
         model.addAttribute("categories", articleService.getAllCategories());
@@ -62,4 +69,6 @@ public class ArticleDisplayController extends BaseArticleController{
         return "redirect:" + url.build().toUriString();
 
     }
+
+
 }

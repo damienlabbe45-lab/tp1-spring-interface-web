@@ -4,10 +4,6 @@
 <div th:fragment="articleFormFields">
     <div class="container mt-4">
     <div class="mb-3">
-        <a th:href="@{/articles_pag}">Retour à la liste paginée</a>
-        <br>
-        <a th:href="@{/articles}">Retour à la liste non paginée</a>
-    </div>
     <div class="mb-3">
         <label for="name" class="form-label">Nom</label>
         <input id="name" type="text" th:field="*{name}"

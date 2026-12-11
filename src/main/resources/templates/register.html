@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Créer un compte')}"></head>
+<body>
+
+<div th:replace="~{common :: navbar('users')}"></div>
+
+<div class="container mt-4">
+    <div class="card border border-primary">
+        <div class="card-header">
+            Inscription utilisateur
+        </div>
+        <div class="card-body">
+            <form th:action="@{/users/register}" th:object="${user}" method="post">
+                <div class="mb-3">
+                    <label for="firstName" class="form-label">Prénom</label>
+                    <input id="firstName"
+                           type="text"
+                           th:field="*{firstName}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="lastName" class="form-label">Nom</label>
+                    <input id="lastName"
+                           type="text"
+                           th:field="*{lastName}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email"
+                           type="email"
+                           th:field="*{email}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Mot de passe</label>
+                    <input id="password"
+                           type="password"
+                           th:field="*{password}"
+                           class="form-control"
+                           th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'">
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">S'inscrire</button>
+                    <a th:href="@{/users/login}" class="btn btn-outline-secondary">Déjà un compte ? Connexion</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

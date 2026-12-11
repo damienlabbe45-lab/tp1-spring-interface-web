@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Connexion')}"></head>
+<body>
+
+<div th:replace="~{common :: navbar('users')}"></div>
+
+<div class="container mt-4">
+    <div class="card border border-primary">
+        <div class="card-header">
+            Connexion utilisateur
+        </div>
+        <div class="card-body">
+            <div th:if="${userMessage}" class="alert alert-success" role="alert">
+                <span th:text="${userMessage}"></span>
+            </div>
+            <div th:if="${loginError}" class="alert alert-danger" role="alert">
+                <span th:text="${loginError}"></span>
+            </div>
+
+            <form th:action="@{/users/login}" method="post">
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input id="email"
+                           type="email"
+                           name="email"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Mot de passe</label>
+                    <input id="password"
+                           type="password"
+                           name="password"
+                           class="form-control"
+                           required>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                    <a th:href="@{/users/register}" class="btn btn-outline-secondary">Créer un compte</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

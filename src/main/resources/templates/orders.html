@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{common :: head('Mes commandes')}"></head>
+<body>
+
+<div th:replace="~{common :: navbar('orders')}"></div>
+
+<div class="container mt-4">
+    <div class="card border border-primary mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span>Commandes — Utilisateur #<span th:text="${userId}"></span></span>
+            <span class="badge bg-primary">Total dépensé : <span th:text="${totalSpent}"></span></span>
+        </div>
+
+        <div class="card-body">
+            <div th:if="${orderMessage}" class="alert alert-success" role="alert">
+                <span th:text="${orderMessage}"></span>
+            </div>
+            <div th:if="${errorMessage}" class="alert alert-danger" role="alert">
+                <span th:text="${errorMessage}"></span>
+            </div>
+
+            <form th:action="@{/orders/user/{userId}/create(userId=${userId})}" method="post" class="mb-3">
+                <button type="submit" class="btn btn-success">Créer une commande depuis le panier</button>
+            </form>
+
+            <div th:if="${#lists.isEmpty(orders)}" class="alert alert-info">
+                Aucune commande enregistrée pour cet utilisateur.
+            </div>
+
+            <table th:if="${!#lists.isEmpty(orders)}" class="table table-striped table-hover">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Statut</th>
+                    <th>Date de création</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="order : ${orders}">
+                    <td th:text="${order.id}"></td>
+                    <td th:text="${order.status}"></td>
+                    <td th:text="${order.createdAt}"></td>
+                    <td class="d-flex gap-2">
+                        <a th:href="@{/orders/{orderId}/details(orderId=${order.id})}" class="btn btn-info btn-sm">Détails</a>
+                        <form th:if="${order.status == 'PENDING'}"
+                              th:action="@{/orders/{orderId}/validate(orderId=${order.id})}"
+                              method="post">
+                            <input type="hidden" name="userId" th:value="${userId}">
+                            <button type="submit" class="btn btn-success btn-sm">Valider</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <h5 class="mt-4">Historique des articles commandés</h5>
+            <div th:if="${#lists.isEmpty(historyLines)}" class="alert alert-secondary">
+                Aucune ligne d'historique disponible.
+            </div>
+
+            <table th:if="${!#lists.isEmpty(historyLines)}" class="table table-bordered table-sm">
+                <thead>
+                <tr>
+                    <th>Commande ID</th>
+                    <th>Article</th>
+                    <th>Prix unitaire</th>
+                    <th>Quantité</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="line : ${historyLines}">
+                    <td th:text="${line.orderId}"></td>
+                    <td th:text="${line.articleName}"></td>
+                    <td th:text="${line.priceAtOrder}"></td>
+                    <td th:text="${line.quantity}"></td>
+                    <td th:text="${line.orderedAt}"></td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="mt-4">
+                <div th:replace="~{fragments_pagination :: pageSizeForm('/orders/user/' + ${userId} + '/update_size', ${size}, null, null)}"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -2,11 +2,14 @@
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{common :: head('Ajouter un article')}"></head>
 <body>
+
+<div th:replace="~{common :: navbar('add_article')}"></div>
+
 <div class="container mt-4">
-<form th:action="@{/articles/add}" th:object="${article}" method="post">
-    <div th:replace="~{common_crud_article :: articleFormFields}"></div>
-    <button type="submit" class="btn btn-primary">Enregistrer</button>
-</form>
+    <form th:action="@{/articles/add}" th:object="${article}" method="post">
+        <div th:replace="~{common_crud_article :: articleFormFields}"></div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
 </div>
 </body>
 </html>

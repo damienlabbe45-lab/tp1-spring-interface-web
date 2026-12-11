@@ -3,9 +3,7 @@
 <head th:replace="~{common :: head('Mes articles (paginé)')}"></head>
 <body>
 
-<p>
-    <a th:href="@{/index}">Articles version non paginateur</a>
-</p>
+<div th:replace="~{common :: navbar('articles_pag')}"></div>
 
 <div class="container mt-4">
     <div th:replace="~{commonpaginator :: searchBar}"></div>
@@ -20,7 +18,6 @@
                 </option>
             </select>
             <input type="hidden" name="keyword" th:value="${keyword}" />
-
         </form>
     </div>
 
@@ -53,47 +50,43 @@
                 <td th:text="${article.description}"></td>
                 <td>
                     <a th:href="@{/articles/edit/{id}(id=${article.id})}" class="btn btn-info btn-sm mb-1">Edit</a>
-                    <form th:action="@{/delete}" method="post">
+                    <form th:action="@{/delete}" method="post" class="mb-1">
                         <input type="hidden" name="id" th:value="${article.id}">
                         <input type="hidden" name="page" th:value="${listArticles.number}">
                         <input type="hidden" name="keyword" th:value="${keyword}">
                         <input type="hidden" name="categoryId" th:value="${selectedCategoryId}">
                         <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
                     </form>
+
+                    <!-- ICI : formulaire d'ajout au panier pour cet article -->
+                    <form th:if="${currentUserId != null}"
+                          th:action="@{/cart/{userId}/add(userId=${currentUserId})}"
+                          method="post"
+                          class="d-flex gap-1 align-items-center">
+                        <input type="hidden" name="articleId" th:value="${article.id}">
+                        <input type="number"
+                               name="quantity"
+                               value="1"
+                               min="1"
+                               class="form-control form-control-sm"
+                               style="width: 65px;">
+                        <button type="submit" class="btn btn-success btn-sm">+ Panier</button>
+                    </form>
+                    <a th:if="${currentUserId == null}"
+                       th:href="@{/users}"
+                       class="btn btn-outline-secondary btn-sm">
+                        Choisir un utilisateur
+                    </a>
                 </td>
             </tr>
             </tbody>
         </table>
 
-        <nav th:if="${listArticles.totalPages > 0}" aria-label="Pagination des articles">
-            <ul class="pagination mt-3">
-                <li class="page-item" th:classappend="${listArticles.first} ? 'disabled'">
-                    <a class="page-link"
-                       th:if="${!listArticles.first}"
-                       th:href="@{/articles_pag(page=${listArticles.number - 1}, keyword=${keyword},
-                       categoryId=${selectedCategoryId})}">Précédent</a>
-                    <span class="page-link" th:if="${listArticles.first}">Précédent</span>
-                </li>
+        <div th:replace="~{fragments_pagination :: paginationBar(${listArticles},
+        '/articles_pag', ${keyword}, ${selectedCategoryId})}"></div>
 
-                <li class="page-item"
-                    th:each="i : ${#numbers.sequence(0, listArticles.totalPages - 1)}"
-                    th:classappend="${i == listArticles.number} ? 'active' : ''">
-                    <a class="page-link"
-                       th:href="@{/articles_pag(page=${i}, keyword=${keyword}, categoryId=${selectedCategoryId})}"
-                       th:text="${i + 1}"></a>
-                </li>
-
-                <li class="page-item" th:classappend="${listArticles.last} ? 'disabled'">
-                    <a class="page-link"
-                       th:if="${!listArticles.last}"
-                       th:href="@{/articles_pag(page=${listArticles.number + 1}, keyword=${keyword},
-                       categoryId=${selectedCategoryId})}">Suivant</a>
-                </li>
-            </ul>
-        </nav>
-
-        <div th:replace="~{commonpaginator :: pageSizeForm}"></div>
-
+        <div th:replace="~{fragments_pagination :: pageSizeForm('/update_size',
+        ${size}, ${keyword}, ${selectedCategoryId})}"></div>
     </div>
 </div>
 
