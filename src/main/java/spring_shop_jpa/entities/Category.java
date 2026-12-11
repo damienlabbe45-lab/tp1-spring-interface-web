@@ -40,4 +40,8 @@ public class Category {
     public String toString() {
         return " [Category numéro " + id +"; '" + name + ']';
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }
